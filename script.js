@@ -353,6 +353,11 @@ function clickListener(event) {
   const clickedPlace = event.target.closest('.place');
   if (!clickedPlace) return;
   
+  if (GameState.currentMode === 'memory') {
+    handleMemoryClick(clickedPlace);
+    return;
+  }
+  
   const moleType = clickedPlace.dataset.moleType;
   const powerUpType = clickedPlace.dataset.powerUpType;
   
@@ -608,6 +613,10 @@ async function playMemorySequence(sequence) {
 async function startMemoryMode() {
   memoryHint.classList.add('hidden');
   showGameContainer();
+  updatePowerUpDisplay();
+  
+  GameState.time = 60;
+  timeElement.textContent = GameState.time;
   
   const level = Math.min(GameState.currentLevel, 10);
   const sequenceLength = 3 + level;
@@ -617,16 +626,28 @@ async function startMemoryMode() {
   
   await showMemorySequence(GameState.memorySequence);
   
-  playMemorySequence(GameState.memorySequence);
+  if (playingTimeTimer) {
+    clearInterval(playingTimeTimer);
+  }
+  playingTimeTimer = setInterval(playingTime, 1000);
+  
+  showEffect('开始!');
 }
 
-function handleMemoryClick(element, expectedIndex) {
+function handleMemoryClick(element) {
+  if (!GameState.isPlaying) return;
+  
   const clickedIndex = parseInt(element.dataset.index);
   const expectedPosition = GameState.memorySequence[GameState.currentMemoryIndex];
   
   if (clickedIndex === expectedPosition) {
     let points = 2;
     if (GameState.doubleScoreActive) points *= 2;
+    
+    element.classList.add('normal-mole');
+    setTimeout(() => {
+      element.classList.remove('normal-mole');
+    }, 200);
     
     showScorePopup(element, points, 'positive');
     updateScore(GameState.score + points);
@@ -698,6 +719,7 @@ function startGame(mode) {
     levelSelection.classList.add('hidden');
     gameContainer.classList.add('hidden');
     memoryHint.classList.remove('hidden');
+    
     return;
   } else {
     GameState.moleTime = 1000;
