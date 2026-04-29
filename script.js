@@ -474,7 +474,8 @@ function clearAllEffects() {
   
   document.body.classList.remove('frozen');
   scoreElement.classList.remove('double-score');
-  document.getElementById('left').classList.remove('invincible');
+  const scorePanel = document.getElementById('score-panel');
+  if (scorePanel) scorePanel.classList.remove('invincible');
 }
 
 /* --------------- 道具系统 --------------- */
@@ -538,7 +539,8 @@ function activateFreeze() {
 
 function activateInvincible() {
   GameState.invincibleActive = true;
-  document.getElementById('left').classList.add('invincible');
+  const scorePanel = document.getElementById('score-panel');
+  if (scorePanel) scorePanel.classList.add('invincible');
   showEffect('🛡️ 无敌保护!');
   
   if (GameState.invincibleTimer) {
@@ -547,7 +549,8 @@ function activateInvincible() {
   
   GameState.invincibleTimer = setTimeout(() => {
     GameState.invincibleActive = false;
-    document.getElementById('left').classList.remove('invincible');
+    const scorePanelEnd = document.getElementById('score-panel');
+    if (scorePanelEnd) scorePanelEnd.classList.remove('invincible');
   }, 5000);
 }
 
@@ -690,8 +693,11 @@ function startGame(mode) {
     currentLevelElement.textContent = GameState.currentLevel;
     
     createBoard();
-    memoryHint.classList.remove('hidden');
+    gameOverModal.classList.add('hidden');
+    modeSelection.classList.add('hidden');
+    levelSelection.classList.add('hidden');
     gameContainer.classList.add('hidden');
+    memoryHint.classList.remove('hidden');
     return;
   } else {
     GameState.moleTime = 1000;

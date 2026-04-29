@@ -29,23 +29,42 @@
     <div id="game-container" class="hidden">
       <!-- 顶部信息栏 -->
       <div id="top-bar">
-        <p id="mode-display">经典模式</p>
-        <p id="level-display" class="hidden">关卡: <span id="current-level">1</span></p>
-        <p id="target-score-display" class="hidden">目标: <span id="target-score">100</span></p>
+        <div class="top-bar-left">
+          <p id="mode-display">经典模式</p>
+          <p id="level-display" class="hidden">关卡: <span id="current-level">1</span></p>
+          <p id="target-score-display" class="hidden">目标: <span id="target-score">100</span></p>
+        </div>
         <button id="back-to-menu">返回菜单</button>
       </div>
 
-      <!-- 游戏信息 -->
-      <p id="left">Score: <span id="score">0</span></p>
-      <main>
-        <div id="header" class="flex">
-          <h1>Whack A Mole!</h1>
+      <!-- 游戏区域 -->
+      <div id="game-area">
+        <!-- 左侧：分数 -->
+        <div id="score-panel" class="side-panel">
+          <div class="panel-content">
+            <p class="panel-label">Score</p>
+            <p class="panel-value" id="score">0</p>
+          </div>
         </div>
-        <div id="ground"></div>
-      </main>
-      <div id="right-container">
-        <p id="right">Time: <span id="time">60</span>s</p>
-        <button id="restart">RESTART</button>
+
+        <!-- 中间：游戏主区域 -->
+        <div id="main-area">
+          <main>
+            <div id="header" class="flex">
+              <h1>Whack A Mole!</h1>
+            </div>
+            <div id="ground"></div>
+          </main>
+        </div>
+
+        <!-- 右侧：时间和重新开始 -->
+        <div id="time-panel" class="side-panel">
+          <div class="panel-content">
+            <p class="panel-label">Time</p>
+            <p class="panel-value"><span id="time">60</span>s</p>
+          </div>
+          <button id="restart">RESTART</button>
+        </div>
       </div>
 
       <!-- 道具栏 -->
