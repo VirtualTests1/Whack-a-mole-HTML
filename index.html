@@ -8,17 +8,88 @@
     <title>Whack A Mole!</title>
   </head>
   <body class="flex">
-    <p id="left">Score: <span id="score">0</span></p>
-    <main>
-      <div id="header" class="flex">
-        <h1>Whack A Mole!</h1>
+    <!-- 模式选择界面 -->
+    <div id="mode-selection" class="modal">
+      <h2>选择游戏模式</h2>
+      <div class="mode-buttons">
+        <button class="mode-btn" data-mode="classic">经典模式</button>
+        <button class="mode-btn" data-mode="level">关卡模式</button>
+        <button class="mode-btn" data-mode="memory">记忆模式</button>
       </div>
-      <div id="ground"></div>
-    </main>
-    <div>
-    <p id="right">Time: <span id="time">60</span>s</p>
-    <button id="restart">RESTART</button>
-</div>
+    </div>
+
+    <!-- 关卡选择界面 -->
+    <div id="level-selection" class="modal hidden">
+      <h2>选择关卡</h2>
+      <div id="level-grid" class="level-grid"></div>
+      <button id="back-to-mode">返回</button>
+    </div>
+
+    <!-- 游戏主界面 -->
+    <div id="game-container" class="hidden">
+      <!-- 顶部信息栏 -->
+      <div id="top-bar">
+        <p id="mode-display">经典模式</p>
+        <p id="level-display" class="hidden">关卡: <span id="current-level">1</span></p>
+        <p id="target-score-display" class="hidden">目标: <span id="target-score">100</span></p>
+        <button id="back-to-menu">返回菜单</button>
+      </div>
+
+      <!-- 游戏信息 -->
+      <p id="left">Score: <span id="score">0</span></p>
+      <main>
+        <div id="header" class="flex">
+          <h1>Whack A Mole!</h1>
+        </div>
+        <div id="ground"></div>
+      </main>
+      <div id="right-container">
+        <p id="right">Time: <span id="time">60</span>s</p>
+        <button id="restart">RESTART</button>
+      </div>
+
+      <!-- 道具栏 -->
+      <div id="power-ups">
+        <div class="power-up" data-power="time">
+          <span class="power-icon">⏰</span>
+          <span class="power-count">0</span>
+        </div>
+        <div class="power-up" data-power="double">
+          <span class="power-icon">×2</span>
+          <span class="power-count">0</span>
+        </div>
+        <div class="power-up" data-power="freeze">
+          <span class="power-icon">❄️</span>
+          <span class="power-count">0</span>
+        </div>
+        <div class="power-up" data-power="invincible">
+          <span class="power-icon">🛡️</span>
+          <span class="power-count">0</span>
+        </div>
+      </div>
+
+      <!-- 特效提示 -->
+      <div id="effect-display" class="hidden"></div>
+    </div>
+
+    <!-- 记忆模式提示 -->
+    <div id="memory-hint" class="modal hidden">
+      <h2>记住顺序!</h2>
+      <div id="memory-sequence-display"></div>
+      <button id="start-memory-game">开始</button>
+    </div>
+
+    <!-- 游戏结束/关卡完成界面 -->
+    <div id="game-over" class="modal hidden">
+      <h2 id="game-over-title">游戏结束</h2>
+      <p id="final-score">最终得分: 0</p>
+      <div class="game-over-buttons">
+        <button id="restart-game">重新开始</button>
+        <button id="next-level" class="hidden">下一关</button>
+        <button id="back-to-main">返回菜单</button>
+      </div>
+    </div>
+
     <script src="./script.js"></script>
   </body>
 </html>
